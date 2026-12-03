@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listGames, getGame, createGame, deleteGame } from '../controllers/gameController.js';
+import { searchRawg } from '../controllers/externalController.js';
+import { protect, adminOnly } from '../middleware/auth.js';
+const router = Router();
+router.get('/', listGames);
+router.get('/external/search', searchRawg);
+router.get('/:id', getGame);
+router.post('/', protect, adminOnly, createGame);
+router.delete('/:id', protect, adminOnly, deleteGame);
+export default router;
